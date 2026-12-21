@@ -1,0 +1,66 @@
+using UnityEngine;
+public class Piece : MonoBehaviour
+{
+    [SerializeField] private Board board;
+    [SerializeField] private GameObject cellPrefab;
+    private Vector2Int[] cells;
+    private Vector2Int position;
+    private Transform[] visuals;
+    [SerializeField] private float fallInterval = 0.8f;
+    private float fallTimer;
+
+    private void Start()
+    {
+        Spawn();
+    }
+    private void Update()
+    {
+        fallTimer += Time.deltaTime;
+        if (fallTimer >= fallInterval)
+        {
+            fallTimer = 0f;
+            TryMove(Vector2Int.down);
+        }
+    }
+    private bool TryMove(Vector2Int delta)
+    {
+        Vector2Int newPosition = position + delta;
+        if (!board.CanPlace(cells, newPosition))
+        {
+            return false;
+        }
+        position = newPosition;
+        UpdateVisuals();
+        return true;
+    }
+    private void UpdateVisuals()
+    {
+        for (int i = 0; i < cells.Length; i++)
+        {
+            visuals[i].position = (Vector3Int)(position + cells[i]);
+        }
+    }
+    private void Spawn()
+    {
+        cells = new Vector2Int[]
+  {
+        new Vector2Int(-1, 0),
+        new Vector2Int(0, 0),
+        new Vector2Int(1, 0),
+        new Vector2Int(0, 1)
+  };
+
+        position = new Vector2Int(4, 18);
+        visuals = new Transform[cells.Length];
+
+        for (int i = 0; i < cells.Length; i++)
+        {
+            GameObject block = Instantiate(cellPrefab, transform);
+            block.GetComponent<SpriteRenderer>().color = Color.magenta;
+            block.GetComponent<SpriteRenderer>().sortingOrder = 1;
+            visuals[i] = block.transform;
+        }
+
+        UpdateVisuals();
+    }
+}

@@ -21,4 +21,23 @@ public class Board : MonoBehaviour
             }
         }
     }
+    public bool CanPlace(Vector2Int[] cells, Vector2Int position)
+    {
+        foreach (Vector2Int cell in cells)
+        {
+            Vector2Int target = position + cell;
+
+            if (target.x < 0 || target.x >= width || target.y < 0 || target.y >= height)
+            {
+                return false;
+            }
+
+            if (grid[target.x, target.y])
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }
