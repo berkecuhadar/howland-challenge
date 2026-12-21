@@ -61,8 +61,8 @@ Done when: every 14 pieces contain exactly two of each type.
 
 ## M6 - Line clear
 
-- [ ] Remove full rows and move everything above down
-- [ ] Handle one to four rows at once
+- [x] Remove full rows and move everything above down
+- [x] Handle one to four rows at once
 
 Done when: clearing two rows separated by an unfilled row leaves every block in the correct place.
 
