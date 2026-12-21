@@ -7,6 +7,8 @@ public class Board : MonoBehaviour
     [SerializeField] private GameObject cellPrefab;
     private Transform[,] locked;
     private bool[,] grid;
+
+
     private void Awake()
     {
         grid = new bool[width, height];

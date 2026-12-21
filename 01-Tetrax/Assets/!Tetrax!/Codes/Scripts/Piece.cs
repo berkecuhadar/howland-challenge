@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class Piece : MonoBehaviour
 {
+    public PieceData PieceData;
     [SerializeField] private Board board;
     [SerializeField] private GameObject cellPrefab;
     private Vector2Int[] cells;
@@ -9,6 +10,7 @@ public class Piece : MonoBehaviour
     private Transform[] visuals;
     [SerializeField] private float fallInterval = 0.8f;
     private float fallTimer;
+    [SerializeField] private Bag bag;
 
     private void Start()
     {
@@ -52,6 +54,10 @@ public class Piece : MonoBehaviour
     }
     private bool TryRotate()
     {
+        if (PieceData.Type == TetraxType.O)
+        {
+            return false;
+        }
         Vector2Int[] rotated = new Vector2Int[cells.Length];
 
         for (int i = 0; i < cells.Length; i++)
@@ -88,14 +94,8 @@ public class Piece : MonoBehaviour
     }
     private void Spawn()
     {
-        cells = new Vector2Int[]
-  {
-        new Vector2Int(-1, 0),
-        new Vector2Int(0, 0),
-        new Vector2Int(1, 0),
-        new Vector2Int(0, 1)
-  };
-
+        PieceData = bag.DrawFromBag();
+        cells = PieceData.Offsets;
         position = new Vector2Int(4, 18);
         if (!board.CanPlace(cells, position))
         {
@@ -108,7 +108,7 @@ public class Piece : MonoBehaviour
         for (int i = 0; i < cells.Length; i++)
         {
             GameObject block = Instantiate(cellPrefab, transform);
-            block.GetComponent<SpriteRenderer>().color = Color.magenta;
+            block.GetComponent<SpriteRenderer>().color = PieceData.color;
             block.GetComponent<SpriteRenderer>().sortingOrder = 1;
             visuals[i] = block.transform;
         }

@@ -53,9 +53,9 @@ Done when: the well can be filled and the game ends.
 
 ## M5 - All pieces
 
-- [ ] I, O, T, S, Z, J, L, each with its own color (not the classic ones)
-- [ ] 7-bag: shuffle all seven, deal them, shuffle again
-- [ ] O doesn't rotate
+- [x] I, O, T, S, Z, J, L, each with its own color (not the classic ones)
+- [x] 7-bag: shuffle all seven, deal them, shuffle again
+- [x] O doesn't rotate
 
 Done when: every 14 pieces contain exactly two of each type.
 
