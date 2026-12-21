@@ -32,14 +32,22 @@ public class Piece : MonoBehaviour
         if (Keyboard.current.downArrowKey.wasPressedThisFrame)
         {
             fallTimer = 0f;
-            TryMove(Vector2Int.down);
+            bool canDown = TryMove(Vector2Int.down);
+            if (!canDown)
+            {
+                LockAndSpawn();
+            }
 
         }
         fallTimer += Time.deltaTime;
         if (fallTimer >= fallInterval)
         {
             fallTimer = 0f;
-            TryMove(Vector2Int.down);
+            bool canDown = TryMove(Vector2Int.down);
+            if (!canDown)
+            {
+                LockAndSpawn();
+            }
         }
     }
     private bool TryRotate()
@@ -89,6 +97,12 @@ public class Piece : MonoBehaviour
   };
 
         position = new Vector2Int(4, 18);
+        if (!board.CanPlace(cells, position))
+        {
+            Debug.Log("Game Over");
+            enabled = false;
+            return;
+        }
         visuals = new Transform[cells.Length];
 
         for (int i = 0; i < cells.Length; i++)
@@ -100,5 +114,10 @@ public class Piece : MonoBehaviour
         }
 
         UpdateVisuals();
+    }
+    private void LockAndSpawn()
+    {
+        board.Lock(cells, position, visuals);
+        Spawn();
     }
 }

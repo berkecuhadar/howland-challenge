@@ -5,10 +5,12 @@ public class Board : MonoBehaviour
     [SerializeField] private int width = 10;
     [SerializeField] private int height = 20;
     [SerializeField] private GameObject cellPrefab;
+    private Transform[,] locked;
     private bool[,] grid;
     private void Awake()
     {
         grid = new bool[width, height];
+        locked = new Transform[width, height];
     }
     private void Start()
     {
@@ -39,5 +41,15 @@ public class Board : MonoBehaviour
         }
 
         return true;
+    }
+    public void Lock(Vector2Int[] cells, Vector2Int position, Transform[] visuals)
+    {
+        for (int i = 0; i < cells.Length; i++)
+        {
+            Vector2Int target = position + cells[i];
+            grid[target.x, target.y] = true;
+            locked[target.x, target.y] = visuals[i];
+            visuals[i].SetParent(transform);
+        }
     }
 }
