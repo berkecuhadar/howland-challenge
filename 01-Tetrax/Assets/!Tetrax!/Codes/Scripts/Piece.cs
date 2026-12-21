@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 public class Piece : MonoBehaviour
 {
     [SerializeField] private Board board;
@@ -15,12 +16,49 @@ public class Piece : MonoBehaviour
     }
     private void Update()
     {
+        if (Keyboard.current.upArrowKey.wasPressedThisFrame)
+        {
+            TryRotate();
+        }
+        if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
+        {
+            TryMove(Vector2Int.right);
+        }
+        if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
+        {
+            TryMove(Vector2Int.left);
+
+        }
+        if (Keyboard.current.downArrowKey.wasPressedThisFrame)
+        {
+            fallTimer = 0f;
+            TryMove(Vector2Int.down);
+
+        }
         fallTimer += Time.deltaTime;
         if (fallTimer >= fallInterval)
         {
             fallTimer = 0f;
             TryMove(Vector2Int.down);
         }
+    }
+    private bool TryRotate()
+    {
+        Vector2Int[] rotated = new Vector2Int[cells.Length];
+
+        for (int i = 0; i < cells.Length; i++)
+        {
+            rotated[i] = new Vector2Int(cells[i].y, -cells[i].x);
+        }
+
+        if (!board.CanPlace(rotated, position))
+        {
+            return false;
+        }
+
+        cells = rotated;
+        UpdateVisuals();
+        return true;
     }
     private bool TryMove(Vector2Int delta)
     {
