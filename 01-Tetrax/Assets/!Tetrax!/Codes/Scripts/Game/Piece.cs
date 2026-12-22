@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.SocialPlatforms.Impl;
 public class Piece : MonoBehaviour
 {
     private PieceData PieceData;
@@ -67,7 +68,10 @@ public class Piece : MonoBehaviour
         if (ShouldMove(Keyboard.current.downArrowKey, ref downTimer))
         {
             fallTimer = 0f;
-            TryMove(Vector2Int.down);
+            if (TryMove(Vector2Int.down))
+            {
+                ScoreManager.Instance.AddDrop(1);
+            }
         }
         fallTimer += Time.deltaTime;
         if (fallTimer >= fallInterval)
@@ -141,6 +145,8 @@ public class Piece : MonoBehaviour
     }
     private void Spawn()
     {
+        fallInterval = Mathf.Max(0.08f, 0.8f * Mathf.Pow(0.85f, ScoreManager.Instance.Level - 1));
+
         lockTimer = 0;
         fallTimer = 0;
         lockResets = 0;
@@ -167,12 +173,17 @@ public class Piece : MonoBehaviour
     }
     private void LockAndSpawn()
     {
-        board.Lock(cells, position, visuals);
+        ScoreManager.Instance.AddLines(board.Lock(cells, position, visuals));
         Spawn();
     }
     private void HardDrop()
     {
-        while (TryMove(Vector2Int.down)) { }
+        int i = 0;
+        while (TryMove(Vector2Int.down))
+        {
+            i++;
+        }
+        ScoreManager.Instance.AddDrop(i*2);
         LockAndSpawn();
     }
     private void UpdateGhost()

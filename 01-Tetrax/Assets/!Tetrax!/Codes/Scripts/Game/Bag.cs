@@ -26,5 +26,14 @@ public class Bag : MonoBehaviour
 
         return piece;
     }
+    public PieceData Peek()
+    {
+        if (activeBag.Count < 1)
+        {
+            PrepareBag();
+        }
+
+        return activeBag.Peek();
+    }
 
 }

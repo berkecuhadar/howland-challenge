@@ -44,8 +44,9 @@ public class Board : MonoBehaviour
 
         return true;
     }
-    public void Lock(Vector2Int[] cells, Vector2Int position, Transform[] visuals)
+    public int Lock(Vector2Int[] cells, Vector2Int position, Transform[] visuals)
     {
+        int clearedRows = 0;
         int minY = height;
         int maxY = 0;
         for (int i = 0; i < cells.Length; i++)
@@ -59,8 +60,12 @@ public class Board : MonoBehaviour
         }
         for (int y = maxY; y >= minY; y--)
         {
-            TryClear(y);
+            if(TryClear(y))
+            {
+                clearedRows++;
+            }
         }
+        return clearedRows;
     }
     private bool IsFullRow(int y)
     {
@@ -73,7 +78,7 @@ public class Board : MonoBehaviour
         }
         return true;
     }
-    private void TryClear(int y)
+    private bool TryClear(int y)
     {
         if (IsFullRow(y))
         {
@@ -84,6 +89,11 @@ public class Board : MonoBehaviour
                 locked[i, y] = null;
             }
             ShiftDown(y);
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
     private void ShiftDown(int y)
