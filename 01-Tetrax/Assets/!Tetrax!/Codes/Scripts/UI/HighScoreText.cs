@@ -6,6 +6,6 @@ public class HighScoreText : MonoBehaviour
 {
     private void OnEnable()
     {
-        GetComponent<TMP_Text>().text = "Highscore: " + PlayerPrefs.GetInt("HighScore", 0);
+        GetComponent<TMP_Text>().text = PlayerPrefs.GetInt("HighScore", 0).ToString();
     }
 }

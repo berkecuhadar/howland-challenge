@@ -67,7 +67,12 @@ public class ScoreManager : MonoBehaviour
         int[] table = { 0, 100, 300, 500, 800 };
         Score += table[count] * Level;
         Lines += count;
+        int previousLevel = Level;
         Level = 1 + Lines / 10;
+        if (Level > previousLevel)
+        {
+            AudioManager.Instance.PlaySFX(5);
+        }
         Charge = Mathf.Min(5, Charge + count);
     }
     public void AddDrop(int points)
@@ -76,7 +81,7 @@ public class ScoreManager : MonoBehaviour
     }
     public bool TryUseCharge()
     {
-        if(Charge < 5)
+        if (Charge < 5)
         {
             return false;
         }

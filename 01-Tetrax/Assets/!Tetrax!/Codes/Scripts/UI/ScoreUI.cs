@@ -18,6 +18,9 @@ public class ScoreUI : MonoBehaviour
             ScoreManager.Instance.OnLevelChanged += UpdateLevelText;
             ScoreManager.Instance.OnLinesChanged += UpdateLinesText;
             ScoreManager.Instance.OnChargeChanged += UpdateCharge;
+            UpdateScoreText(ScoreManager.Instance.Score);
+            UpdateLevelText(ScoreManager.Instance.Level);
+            UpdateLinesText(ScoreManager.Instance.Lines);
             UpdateCharge(ScoreManager.Instance.Charge);
         }
     }
@@ -33,15 +36,15 @@ public class ScoreUI : MonoBehaviour
     }
     private void UpdateScoreText(int score)
     {
-        scoreText.text = "Score: " + score.ToString();
+        scoreText.text = score.ToString();
     }
     private void UpdateLinesText(int lines)
     {
-        linesText.text = "Lines: " + lines.ToString();
+        linesText.text = lines.ToString();
     }
     private void UpdateLevelText(int level)
     {
-        levelText.text = "Level: " + level.ToString();
+        levelText.text = level.ToString();
     }
     private void UpdateCharge(int charge)
     {

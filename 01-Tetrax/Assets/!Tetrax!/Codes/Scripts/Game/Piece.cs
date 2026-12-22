@@ -35,6 +35,8 @@ public class Piece : MonoBehaviour
     public event Action OnGameOver;
 
 
+    [SerializeField] private CameraShake shake;
+
     private void Start()
     {
         previews = new Transform[4];
@@ -82,16 +84,24 @@ public class Piece : MonoBehaviour
         }
         if (ShouldMove(Keyboard.current.rightArrowKey, ref rightTimer))
         {
-            if (TryMove(Vector2Int.right) && lockTimer > 0)
+            if (TryMove(Vector2Int.right))
             {
-                ResetLockTimer();
+                AudioManager.Instance.PlaySFX(0);
+                if (lockTimer > 0)
+                {
+                    ResetLockTimer();
+                }
             }
         }
         if (ShouldMove(Keyboard.current.leftArrowKey, ref leftTimer))
         {
-            if (TryMove(Vector2Int.left) && lockTimer > 0)
+            if (TryMove(Vector2Int.left))
             {
-                ResetLockTimer();
+                AudioManager.Instance.PlaySFX(0);
+                if (lockTimer > 0)
+                {
+                    ResetLockTimer();
+                }
             }
         }
         if (ShouldMove(Keyboard.current.downArrowKey, ref downTimer))
@@ -147,6 +157,7 @@ public class Piece : MonoBehaviour
                 {
                     ResetLockTimer();
                 }
+                AudioManager.Instance.PlaySFX(1);
                 return true;
             }
         }
@@ -186,6 +197,7 @@ public class Piece : MonoBehaviour
         if (!board.CanPlace(cells, position))
         {
             OnGameOver?.Invoke();
+            AudioManager.Instance.PlaySFX(3);
             enabled = false;
             return;
         }
@@ -203,17 +215,25 @@ public class Piece : MonoBehaviour
     }
     private void LockAndSpawn()
     {
-        ScoreManager.Instance.AddLines(board.Lock(cells, position, visuals));
+        int cleared = board.Lock(cells, position, visuals);
+        AudioManager.Instance.PlaySFX(2);
+        if (cleared > 0)
+        {
+            AudioManager.Instance.PlaySFX(4);
+        }
+        ScoreManager.Instance.AddLines(cleared);
         Spawn();
     }
     private void HardDrop()
     {
+        shake.Shake();
         int i = 0;
         while (TryMove(Vector2Int.down))
         {
             i++;
         }
         ScoreManager.Instance.AddDrop(i * 2);
+        
         LockAndSpawn();
     }
     private void UpdateGhost()

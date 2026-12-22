@@ -104,10 +104,10 @@ Done when: several rounds can be played without reloading.
 
 ## M11 - Sound and feel
 
-- [ ] Sounds for move, rotate, lock, clear, level up and game over
-- [ ] Looping music with a mute option
-- [ ] Flash on cleared rows
-- [ ] Small screen shake on hard drop
+- [x] Sounds for move, rotate, lock, clear, level up and game over
+- [x] Looping music with a mute option
+- [x] Flash on cleared rows
+- [x] Small screen shake on hard drop
 
 Done when: each event is recognizable by sound alone.
 

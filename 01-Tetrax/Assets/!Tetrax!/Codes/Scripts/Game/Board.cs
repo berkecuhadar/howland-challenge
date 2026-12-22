@@ -1,10 +1,11 @@
+using System.Collections;
 using UnityEngine;
 
 public class Board : MonoBehaviour
 {
     [SerializeField] private int width = 10;
     [SerializeField] private int height = 20;
-    [SerializeField] private GameObject cellPrefab;
+    [SerializeField] private SpriteRenderer flashPrefab;
     private Transform[,] locked;
     private bool[,] grid;
 
@@ -13,17 +14,6 @@ public class Board : MonoBehaviour
     {
         grid = new bool[width, height];
         locked = new Transform[width, height];
-    }
-    private void Start()
-    {
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
-            {
-                Vector2 pos = new Vector2Int(x, y);
-                Instantiate(cellPrefab, position: pos, Quaternion.identity, transform);
-            }
-        }
     }
     public bool CanPlace(Vector2Int[] cells, Vector2Int position)
     {
@@ -60,7 +50,7 @@ public class Board : MonoBehaviour
         }
         for (int y = maxY; y >= minY; y--)
         {
-            if(TryClear(y))
+            if (TryClear(y))
             {
                 clearedRows++;
             }
@@ -82,6 +72,9 @@ public class Board : MonoBehaviour
     {
         if (IsFullRow(y))
         {
+            var f = Instantiate(flashPrefab, new Vector2(4.5f, y), Quaternion.identity);
+            f.transform.localScale = new Vector3(width, 1, 1);
+            StartCoroutine(Flasing(f));
             for (int i = 0; i < width; i++)
             {
                 grid[i, y] = false;
@@ -95,6 +88,18 @@ public class Board : MonoBehaviour
         {
             return false;
         }
+    }
+    private IEnumerator Flasing(SpriteRenderer flash)
+    {
+        const float duration = 0.15f;
+        Color color = flash.color;
+        for (float time = 0f; time < duration; time += Time.deltaTime)
+        {
+            color.a = 1f - time / duration;
+            flash.color = color;
+            yield return null;
+        }
+        Destroy(flash.gameObject);
     }
     private void ShiftDown(int y)
     {
