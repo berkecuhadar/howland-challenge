@@ -5,12 +5,25 @@ public class ScoreManager : MonoBehaviour
     public static ScoreManager Instance;
     public event Action<int> OnScoreChanged;
     public event Action<int> OnLinesChanged;
-
     public event Action<int> OnLevelChanged;
+    public event Action<int> OnChargeChanged;
+
 
     private int score;
     private int level = 1;
     private int lines;
+    private int charge;
+
+    public int Charge
+    {
+        get { return charge; }
+        private set
+        {
+            charge = value;
+            OnChargeChanged?.Invoke(charge);
+        }
+    }
+
     public int Level
     {
         get { return level; }
@@ -38,6 +51,7 @@ public class ScoreManager : MonoBehaviour
             OnLinesChanged?.Invoke(lines);
         }
     }
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -54,9 +68,19 @@ public class ScoreManager : MonoBehaviour
         Score += table[count] * Level;
         Lines += count;
         Level = 1 + Lines / 10;
+        Charge = Mathf.Min(5, Charge + count);
     }
     public void AddDrop(int points)
     {
         Score += points;
+    }
+    public bool TryUseCharge()
+    {
+        if(Charge < 5)
+        {
+            return false;
+        }
+        Charge = 0;
+        return true;
     }
 }

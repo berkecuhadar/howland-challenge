@@ -88,9 +88,9 @@ Done when: level 1 feels relaxed and level 10 feels tense.
 
 ## M9 - Charge
 
-- [ ] Each cleared row fills 20% of the meter
-- [ ] When it's full, C throws away the current piece and brings the next
-- [ ] Using it empties the meter
+- [x] Each cleared row fills 20% of the meter
+- [x] When it's full, C throws away the current piece and brings the next
+- [x] Using it empties the meter
 
 Done when: the player has to decide between spending and saving it.
 

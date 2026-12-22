@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
-using UnityEngine.SocialPlatforms.Impl;
 public class Piece : MonoBehaviour
 {
     private PieceData PieceData;
@@ -57,6 +56,16 @@ public class Piece : MonoBehaviour
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             HardDrop();
+            return;
+        }
+        if (Keyboard.current.cKey.wasPressedThisFrame && ScoreManager.Instance.TryUseCharge())
+        {
+            foreach (var vis in visuals)
+            {
+                Destroy(vis.gameObject);
+
+            }
+            Spawn();
             return;
         }
         if (Keyboard.current.upArrowKey.wasPressedThisFrame)
