@@ -148,10 +148,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b772ab3cd09aee4dacbe2e5c5b564bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Piece
-  PieceData: {fileID: 0}
   board: {fileID: 532346762}
   cellPrefab: {fileID: 3510232540498925243, guid: e13a9f035605b8b45a8e40ec8da8828e, type: 3}
+  ghostPrefab: {fileID: 3510232540498925243, guid: cd32d11e9dfa0434e9f5dab6fe1b31f2, type: 3}
+  repeatDelay: 0.17
+  repeatRate: 0.05
   fallInterval: 0.8
+  lockDelay: 0.1
+  maxLockResets: 15
   bag: {fileID: 340556391}
 --- !u!4 &231755442
 Transform:

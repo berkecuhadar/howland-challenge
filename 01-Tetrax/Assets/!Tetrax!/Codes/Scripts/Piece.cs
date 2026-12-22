@@ -1,52 +1,88 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 public class Piece : MonoBehaviour
 {
-    public PieceData PieceData;
+    private PieceData PieceData;
     [SerializeField] private Board board;
     [SerializeField] private GameObject cellPrefab;
+    [SerializeField] private GameObject ghostPrefab;
     private Vector2Int[] cells;
     private Vector2Int position;
     private Transform[] visuals;
+    private Transform[] ghosts;
+
+    [SerializeField] private float repeatDelay = 0.17f;
+    [SerializeField] private float repeatRate = 0.05f;
     [SerializeField] private float fallInterval = 0.8f;
+    [SerializeField] private float lockDelay = 0.5f;
+    private int lockResets = 0;
+    [SerializeField] private int maxLockResets = 15;
     private float fallTimer;
+    private float lockTimer;
+    private float leftTimer;
+    private float rightTimer;
+    private float downTimer;
+
+
     [SerializeField] private Bag bag;
 
     private void Start()
     {
+        ghosts = new Transform[4];
+        for (int i = 0; i < ghosts.Length; i++)
+        {
+            GameObject ghost = Instantiate(ghostPrefab, transform);
+            ghost.GetComponent<SpriteRenderer>().sortingOrder = 1;
+            ghosts[i] = ghost.transform;
+
+        }
         Spawn();
     }
     private void Update()
     {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            HardDrop();
+            return;
+        }
         if (Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
             TryRotate();
         }
-        if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
+        if (ShouldMove(Keyboard.current.rightArrowKey, ref rightTimer))
         {
-            TryMove(Vector2Int.right);
+            if (TryMove(Vector2Int.right) && lockTimer > 0)
+            {
+                ResetLockTimer();
+            }
         }
-        if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
+        if (ShouldMove(Keyboard.current.leftArrowKey, ref leftTimer))
         {
-            TryMove(Vector2Int.left);
-
+            if (TryMove(Vector2Int.left) && lockTimer > 0)
+            {
+                ResetLockTimer();
+            }
         }
-        if (Keyboard.current.downArrowKey.wasPressedThisFrame)
+        if (ShouldMove(Keyboard.current.downArrowKey, ref downTimer))
         {
             fallTimer = 0f;
-            bool canDown = TryMove(Vector2Int.down);
-            if (!canDown)
-            {
-                LockAndSpawn();
-            }
-
+            TryMove(Vector2Int.down);
         }
         fallTimer += Time.deltaTime;
         if (fallTimer >= fallInterval)
         {
             fallTimer = 0f;
-            bool canDown = TryMove(Vector2Int.down);
-            if (!canDown)
+            TryMove(Vector2Int.down);
+        }
+        if (board.CanPlace(cells, position + Vector2Int.down))
+        {
+            lockTimer = 0f;
+        }
+        else
+        {
+            lockTimer += Time.deltaTime;
+            if (lockTimer >= lockDelay)
             {
                 LockAndSpawn();
             }
@@ -64,15 +100,25 @@ public class Piece : MonoBehaviour
         {
             rotated[i] = new Vector2Int(cells[i].y, -cells[i].x);
         }
+        int[] tries = new[] { 0, -1, 1, -2, 2 };
 
-        if (!board.CanPlace(rotated, position))
+        foreach (var kick in tries)
         {
-            return false;
+            Vector2Int testPos = position + new Vector2Int(kick, 0);
+            if (board.CanPlace(rotated, testPos))
+            {
+                position = testPos;
+                cells = rotated;
+                UpdateVisuals();
+                if (lockTimer > 0f)
+                {
+                    ResetLockTimer();
+                }
+                return true;
+            }
         }
 
-        cells = rotated;
-        UpdateVisuals();
-        return true;
+        return false;
     }
     private bool TryMove(Vector2Int delta)
     {
@@ -91,9 +137,13 @@ public class Piece : MonoBehaviour
         {
             visuals[i].position = (Vector3Int)(position + cells[i]);
         }
+        UpdateGhost();
     }
     private void Spawn()
     {
+        lockTimer = 0;
+        fallTimer = 0;
+        lockResets = 0;
         PieceData = bag.DrawFromBag();
         cells = PieceData.Offsets;
         position = new Vector2Int(4, 18);
@@ -109,7 +159,7 @@ public class Piece : MonoBehaviour
         {
             GameObject block = Instantiate(cellPrefab, transform);
             block.GetComponent<SpriteRenderer>().color = PieceData.color;
-            block.GetComponent<SpriteRenderer>().sortingOrder = 1;
+            block.GetComponent<SpriteRenderer>().sortingOrder = 2;
             visuals[i] = block.transform;
         }
 
@@ -119,5 +169,50 @@ public class Piece : MonoBehaviour
     {
         board.Lock(cells, position, visuals);
         Spawn();
+    }
+    private void HardDrop()
+    {
+        while (TryMove(Vector2Int.down)) { }
+        LockAndSpawn();
+    }
+    private void UpdateGhost()
+    {
+        Vector2Int ghostPos = position;
+        while (board.CanPlace(cells, ghostPos + Vector2Int.down))
+        {
+            ghostPos += Vector2Int.down;
+        }
+        for (int i = 0; i < cells.Length; i++)
+        {
+            ghosts[i].position = (Vector3Int)(ghostPos + cells[i]);
+        }
+    }
+    private bool ShouldMove(KeyControl key, ref float timer)
+    {
+        if (key.wasPressedThisFrame)
+        {
+            timer = repeatDelay;
+            return true;
+        }
+
+        if (key.isPressed)
+        {
+            timer -= Time.deltaTime;
+            if (timer <= 0f)
+            {
+                timer += repeatRate;
+                return true;
+            }
+        }
+
+        return false;
+    }
+    private void ResetLockTimer()
+    {
+        if (lockResets < maxLockResets)
+        {
+            lockTimer = 0;
+            lockResets++;
+        }
     }
 }

@@ -68,11 +68,11 @@ Done when: clearing two rows separated by an unfilled row leaves every block in 
 
 ## M7 - Controls
 
-- [ ] Holding a direction repeats: 0.17 s delay, then every 0.05 s
-- [ ] Hard drop on Space
-- [ ] Lock 0.5 s after touching down
-- [ ] Wall kick: shift one or two cells so rotation works next to walls
-- [ ] Ghost piece
+- [x] Holding a direction repeats: 0.17 s delay, then every 0.05 s
+- [x] Hard drop on Space
+- [x] Lock 0.5 s after touching down
+- [x] Wall kick: shift one or two cells so rotation works next to walls
+- [x] Ghost piece
 
 Done when: no key press feels ignored.
 
