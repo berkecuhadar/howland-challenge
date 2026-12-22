@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #06031a; }
+    body { display: flex; align-items: center; justify-content: center; }
+    /* Largest 16:10 box that fits the window, so the board is never cut off. */
+    #unity-canvas { display: block; width: min(100vw, 160vh); height: min(62.5vw, 100vh); outline: none; }
+    #loading { position: fixed; left: 50%; top: 50%; width: 240px; height: 8px; margin: -4px 0 0 -120px; border: 1px solid #00f0ff; }
+    #bar { width: 0; height: 100%; background: #ff2bd6; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading"><div id="bar"></div></div>
+  <script>
+    // Keep the arrow keys and Space from scrolling a page that embeds the game.
+    window.addEventListener("keydown", function (e) {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].indexOf(e.code) >= 0) e.preventDefault();
+    });
+
+    var canvas = document.querySelector("#unity-canvas");
+    var loading = document.querySelector("#loading");
+    var config = {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}}
+    };
+
+    var script = document.createElement("script");
+    script.src = "Build/{{{ LOADER_FILENAME }}}";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        document.querySelector("#bar").style.width = 100 * progress + "%";
+      }).then(function () {
+        loading.remove();
+        canvas.focus();
+      }).catch(alert);
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+
+</html>

@@ -113,13 +113,13 @@ Done when: each event is recognizable by sound alone.
 
 ## M12 - WebGL
 
-- [ ] Switch the platform to Web early, not at the end
-- [ ] 960x600, board never cut off when the window is resized
-- [ ] No Quit button
-- [ ] "Press any key" screen, since browsers block audio until then
-- [ ] High score survives a reload
-- [ ] Gzip with Decompression Fallback
-- [ ] Build into 01-Tetrax/Build
-- [ ] Mark Tetrax as done in the README
+- [x] Switch the platform to Web early, not at the end
+- [x] 960x600, board never cut off when the window is resized
+- [x] No Quit button
+- [x] "Press any key" screen, since browsers block audio until then
+- [x] High score survives a reload
+- [x] Gzip with Decompression Fallback
+- [x] Build into 01-Tetrax/Build
+- [x] Mark Tetrax as done in the README
 
 Done when: the game is playable start to finish in a browser, arrow keys and Space do not scroll the page, and the console shows no errors.

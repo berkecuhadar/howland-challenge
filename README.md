@@ -2,7 +2,7 @@
 
 My take on Geoff Howland's four game challenge, built with Unity 6 (6000.3.21f1).
 
-1. Tetrax - falling blocks (in progress)
+1. Tetrax - falling blocks (done)
 2. BrickOut - brick breaker
 3. Mac-Pan - maze chase
 4. ZupperTurkBros - side-scrolling platformer
