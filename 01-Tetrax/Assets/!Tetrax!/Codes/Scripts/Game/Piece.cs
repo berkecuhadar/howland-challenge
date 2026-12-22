@@ -28,8 +28,20 @@ public class Piece : MonoBehaviour
 
     [SerializeField] private Bag bag;
 
+    private Transform[] previews;
+
+    [SerializeField] private Vector2Int previewPosition = new Vector2Int(12, 16);
+
     private void Start()
     {
+        previews = new Transform[4];
+        for (int i = 0; i < 4; i++)
+        {
+            var p = Instantiate(cellPrefab, transform);
+            p.GetComponent<SpriteRenderer>().sortingOrder = 2;
+            previews[i] = p.transform;
+
+        }
         ghosts = new Transform[4];
         for (int i = 0; i < ghosts.Length; i++)
         {
@@ -151,6 +163,7 @@ public class Piece : MonoBehaviour
         fallTimer = 0;
         lockResets = 0;
         PieceData = bag.DrawFromBag();
+        UpdatePreview();
         cells = PieceData.Offsets;
         position = new Vector2Int(4, 18);
         if (!board.CanPlace(cells, position))
@@ -183,7 +196,7 @@ public class Piece : MonoBehaviour
         {
             i++;
         }
-        ScoreManager.Instance.AddDrop(i*2);
+        ScoreManager.Instance.AddDrop(i * 2);
         LockAndSpawn();
     }
     private void UpdateGhost()
@@ -224,6 +237,17 @@ public class Piece : MonoBehaviour
         {
             lockTimer = 0;
             lockResets++;
+        }
+    }
+    private void UpdatePreview()
+    {
+        PieceData next = bag.Peek();
+
+        for (int i = 0; i < previews.Length; i++)
+        {
+            Vector2Int pos = previewPosition + next.Offsets[i];
+            previews[i].position = (Vector3Int)pos;
+            previews[i].GetComponent<SpriteRenderer>().color = next.color;
         }
     }
 }

@@ -78,11 +78,11 @@ Done when: no key press feels ignored.
 
 ## M8 - Score and speed
 
-- [ ] 100 / 300 / 500 / 800 for one to four rows, times the level
-- [ ] Soft drop 1 point per cell, hard drop 2
-- [ ] Level up every 10 rows
-- [ ] Fall interval 0.8 x 0.85^(level - 1) s, minimum 0.08
-- [ ] Show score, level, rows and next piece
+- [x] 100 / 300 / 500 / 800 for one to four rows, times the level
+- [x] Soft drop 1 point per cell, hard drop 2
+- [x] Level up every 10 rows
+- [x] Fall interval 0.8 x 0.85^(level - 1) s, minimum 0.08
+- [x] Show score, level, rows and next piece
 
 Done when: level 1 feels relaxed and level 10 feels tense.
 
