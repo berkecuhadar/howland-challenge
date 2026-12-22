@@ -96,9 +96,9 @@ Done when: the player has to decide between spending and saving it.
 
 ## M10 - Game flow
 
-- [ ] Main menu, game, pause (Esc), game over
-- [ ] Restart and back to menu
-- [ ] Saved high score
+- [x] Main menu, game, pause (Esc), game over
+- [x] Restart and back to menu
+- [x] Saved high score
 
 Done when: several rounds can be played without reloading.
 

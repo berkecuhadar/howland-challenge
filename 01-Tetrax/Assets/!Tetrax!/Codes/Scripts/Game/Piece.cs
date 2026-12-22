@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -31,6 +32,9 @@ public class Piece : MonoBehaviour
 
     [SerializeField] private Vector2Int previewPosition = new Vector2Int(12, 16);
 
+    public event Action OnGameOver;
+
+
     private void Start()
     {
         previews = new Transform[4];
@@ -53,6 +57,10 @@ public class Piece : MonoBehaviour
     }
     private void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             HardDrop();
@@ -177,7 +185,7 @@ public class Piece : MonoBehaviour
         position = new Vector2Int(4, 18);
         if (!board.CanPlace(cells, position))
         {
-            Debug.Log("Game Over");
+            OnGameOver?.Invoke();
             enabled = false;
             return;
         }
