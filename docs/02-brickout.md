@@ -30,9 +30,9 @@ A brick breaker. Keep the ball in play with the paddle and clear every brick to 
 
 ## M1 - The field
 
-- [ ] Switch the platform to Web
-- [ ] Put everything under `Assets/!BrickOut!/Game`, same folders as Tetrax
-- [ ] A `Game` scene with the camera, the left, right and top walls, and an open bottom
+- [x] Switch the platform to Web
+- [x] Put everything under `Assets/!BrickOut!/Game`, same folders as Tetrax
+- [x] A `Game` scene with the camera, the left, right and top walls, and an open bottom
 
 Done when: the field looks as in the table and fills a 960x600 Game view.
 
