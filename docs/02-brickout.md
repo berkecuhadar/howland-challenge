@@ -46,10 +46,10 @@ Done when: the paddle never overlaps a wall, with keys or mouse.
 
 ## M3 - Ball
 
-- [ ] The ball sits on the paddle and follows it
-- [ ] Space or left click launches it up, 30 degrees off vertical
-- [ ] It moves at 7 units per second and reflects off the walls and the paddle
-- [ ] Below the screen, it goes back to the paddle
+- [x] The ball sits on the paddle and follows it
+- [x] Space or left click launches it up, 30 degrees off vertical
+- [x] It moves at 7 units per second and reflects off the walls and the paddle
+- [x] Below the screen, it goes back to the paddle
 
 Done when: at 30 units per second (test value) it still never leaves through a wall.
 

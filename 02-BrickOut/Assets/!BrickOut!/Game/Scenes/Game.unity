@@ -814,7 +814,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1915779214}
   - component: {fileID: 1915779213}
-  - component: {fileID: 1915779215}
+  - component: {fileID: 1915779216}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -890,48 +890,27 @@ Transform:
   m_GameObject: {fileID: 1915779212}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -4.075, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &1915779215
-CircleCollider2D:
+--- !u!114 &1915779216
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1915779212}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.15
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817644a7c4caf9e42926caa0f1bc6cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallControl
+  paddle: {fileID: 1686260865}
+  speed: 7
+  offset: {x: 0, y: 0.34, z: 0}
 --- !u!1 &2004955357
 GameObject:
   m_ObjectHideFlags: 0
