@@ -99,6 +99,7 @@ Done when: the player has to decide between spending and saving it.
 - [x] Main menu, game, pause (Esc), game over
 - [x] Restart and back to menu
 - [x] Saved high score
+- [ ] Show the controls and the Charge on the main menu
 
 Done when: several rounds can be played without reloading.
 

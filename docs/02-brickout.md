@@ -146,6 +146,7 @@ Done when: you move differently because a capsule is falling.
 ## M11 - Game flow
 
 - [ ] Main menu, game, pause (Esc or P), game over, win
+- [ ] How to play on the main menu: controls and the Smash
 - [ ] Level name on screen before each level
 - [ ] Restart and back to menu
 - [ ] Saved high score
