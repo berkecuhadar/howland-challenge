@@ -627,6 +627,7 @@ GameObject:
   - component: {fileID: 1686260863}
   - component: {fileID: 1686260862}
   - component: {fileID: 1686260864}
+  - component: {fileID: 1686260865}
   m_Layer: 0
   m_Name: Paddle
   m_TagString: Untagged
@@ -754,6 +755,22 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.4, y: 0.35}
   m_EdgeRadius: 0
+--- !u!114 &1686260865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686260861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6cf3a1460562d54d95ec435b3fc2cc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaddleControl
+  speed: 14
+  mouseSens: 0.02
+  paddleRenderer: {fileID: 1686260862}
+  wallRenderer: {fileID: 18249001}
 --- !u!1 &1888720800
 GameObject:
   m_ObjectHideFlags: 0

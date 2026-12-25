@@ -38,9 +38,9 @@ Done when: the field looks as in the table and fills a 960x600 Game view.
 
 ## M2 - Paddle
 
-- [ ] Move with Left and Right or A and D at 14 units per second
-- [ ] Follow the mouse when it moves
-- [ ] Stop at the walls
+- [x] Move with Left and Right or A and D at 14 units per second
+- [x] Follow the mouse when it moves
+- [x] Stop at the walls
 
 Done when: the paddle never overlaps a wall, with keys or mouse.
 
